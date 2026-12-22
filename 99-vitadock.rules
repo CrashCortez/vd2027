@@ -1,0 +1,4 @@
+SUBSYSTEM=="video4linux", ACTION=="add", ATTR{index}=="0", ATTRS{idVendor}=="054c", \
+    SYMLINK+="vitavideo", \
+    TAG+="systemd", \
+    ENV{SYSTEMD_WANTS}="vitadock.service"

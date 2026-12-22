@@ -1,0 +1,17 @@
+[Unit]
+Description=PS Vita USB Dock
+BindsTo=dev-vitavideo.device
+After=dev-vitavideo.device sound.target
+
+[Service]
+Type=simple
+User=pi
+Group=video
+SupplementaryGroups=audio render input
+Environment=XDG_RUNTIME_DIR=/run/user/__UID__
+ExecStart=/usr/local/bin/vitadock.sh
+KillSignal=SIGTERM
+TimeoutStopSec=3
+
+[Install]
+WantedBy=multi-user.target
