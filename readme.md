@@ -1,0 +1,42 @@
+# Raspberry Pi PS Vita USB Dock (vd2027)
+
+A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `udev`, and `systemd`. Plugging in your PS Vita creates `/dev/vitavideo` and starts fullscreen video with USB audio automatically; unplugging it stops playback cleanly.
+
+## Requirements
+
+* **PS Vita (HENkaku):** Install an audio-enabled UVC kernel plugin under `*KERNEL` in `ur0:tai/config.txt` and reboot:
+  * [VitaStream](https://github.com) (`vitastream.skprx`)
+  * Screen-off variants (`vitastream_lcd_off.skprx` or `vitastream_oled_off.skprx`) can be used to turn off the Vita display while docked.
+* **Raspberry Pi:** Tested on Raspberry Pi 3 running Raspberry Pi OS (`vlc` and `alsa-utils` are installed by `setup.sh`).
+
+## Files
+
+* `99-vitadock.rules` — `udev` rule matching Sony Vendor ID `054c` (`ATTR{index}=="0"`) to symlink `/dev/vitavideo` and start `vitadock.service`.
+* `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` on connect and sends `SIGTERM` on disconnect.
+* `vitadock.sh` — Detects the Vita ALSA capture device via `arecord -l` (falling back to `hw:2,0`) and runs `cvlc` fullscreen with `:v4l2-standard=` and `:live-caching=200`.
+* `setup.sh` — Installs `vlc` and `alsa-utils`, copies the files into place, and reloads `udev` and `systemd`.
+* `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
+
+## Install
+
+```bash
+git clone https://github.com
+cd vd2027
+chmod +x setup.sh vitadock.sh uninstall.sh
+sudo ./setup.sh
+```
+
+Plug in your PS Vita over USB to start playback. Unplug it to exit `cvlc`.
+
+## Tuning & Troubleshooting
+
+* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `/usr/local/bin/vitadock.sh` if audio stays steady, or raise it if sound stutters.
+* **Audio device:** `vitadock.sh` searches `arecord -l` for `vitastream`, `psvita`, or `vita`, and falls back to `hw:2,0`. Check `arecord -l` with the Vita plugged in if your card number differs.
+* **Line endings:** Keep Unix (`LF`) line endings on all `.sh` files so Linux executes the `#!/usr/bin/env bash` header cleanly.
+* **Logs:** Run `journalctl -u vitadock.service -n 25 --no-pager` to check service output.
+
+## Uninstall
+
+```bash
+sudo ./uninstall.sh
+```
