@@ -38,7 +38,7 @@ CHOICE="$(whiptail --backtitle "vd2027 Optimizer" \
     --title "Pi 3 & Under Optimizer" \
     --menu "Board: ${PI_MODEL} (${TOTAL_RAM_MB} MB RAM)\nBoot config: ${BOOT_CFG}\nCurrent gpu_mem: ${CUR_GPU}" \
     16 74 3 \
-    "1" "Apply Pi 3 & Under Defaults (gpu_mem=128 + 200ms cache)" \
+    "1" "Apply Pi 3 & Under Defaults (gpu_mem=128 + 100ms cache)" \
     "2" "Set Conservative GPU Split (gpu_mem=64 for 512MB Zero/Pi 1)" \
     "3" "Revert gpu_mem to OS Default" \
     3>&1 1>&2 2>&3)" || exit 0
@@ -55,16 +55,16 @@ case "$CHOICE" in
     1)
         echo "gpu_mem=128" >> "$BOOT_CFG"
         if [[ -f "$LAUNCH_SCRIPT" ]]; then
-            sed -i -E 's/:live-caching=[0-9]+/:live-caching=200/g' "$LAUNCH_SCRIPT"
+            sed -i -E 's/:live-caching=[0-9]+/:live-caching=100/g' "$LAUNCH_SCRIPT"
         fi
-        echo "Applied gpu_mem=128 in ${BOOT_CFG} and set :live-caching=200 in vitadock.sh."
+        echo "Applied gpu_mem=128 in ${BOOT_CFG} and set :live-caching=100 in vitadock.sh."
         ;;
     2)
         echo "gpu_mem=64" >> "$BOOT_CFG"
         if [[ -f "$LAUNCH_SCRIPT" ]]; then
-            sed -i -E 's/:live-caching=[0-9]+/:live-caching=200/g' "$LAUNCH_SCRIPT"
+            sed -i -E 's/:live-caching=[0-9]+/:live-caching=100/g' "$LAUNCH_SCRIPT"
         fi
-        echo "Applied gpu_mem=64 in ${BOOT_CFG} and set :live-caching=200 in vitadock.sh."
+        echo "Applied gpu_mem=64 in ${BOOT_CFG} and set :live-caching=100 in vitadock.sh."
         ;;
     3)
         echo "Removed custom gpu_mem override from ${BOOT_CFG} (restored OS default)."
