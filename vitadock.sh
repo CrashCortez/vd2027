@@ -14,8 +14,8 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
-	--rate=1.50 \
+	--rate=1.75 \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
     ":input-slave=alsa://${AUDIO_DEV}" \
-    :live-caching=200
+    :live-caching=100
