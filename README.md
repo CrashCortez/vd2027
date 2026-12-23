@@ -6,7 +6,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 * **PS Vita (HENkaku):** Install an audio-enabled UVC kernel plugin under `*KERNEL` in `ur0:tai/config.txt` and reboot:
     *  [VitaStream](https://github.com/devnoname120/vitastream) (`vitastream.skprx`) — Automatically creates `ur0:/tai/vitastream.cfg` on startup; where you can set `screen=off` (and optionally `speakers=off` to mute the Vita's built-in speakers) and reboot to turn off either the OLED or LCD panel while docked. (Recommended if using cvlc or mpv) 
-    *  [VitaUSBStream](https://github.com) — Alternative USB video and audio option installed via VPK and toggled from **VUS Control** (including Screen On / Screen Off mode). Remove older `vitastream.skprx` or `vita-udcd-uvc` entries from `*KERNEL` so only one streaming plugin is active at a time. Note: `vita-uvc-app`'s `--audio` option uses `VitaUSBStream` (via PipeWire `pw-loopback`), not `VitaStream`.
+    *  [VitaUSBStream]([https://github.com/BMK-Studio/VitaUSBStream) — Alternative USB video and audio option installed via VPK and toggled from **VUS Control** (including Screen On / Screen Off mode). Remove older `vitastream.skprx` or `vita-udcd-uvc` entries from `*KERNEL` so only one streaming plugin is active at a time. Note: `vita-uvc-app`'s `--audio` option uses `VitaUSBStream` (via PipeWire `pw-loopback`), not `VitaStream`.
 
 
 
@@ -60,7 +60,7 @@ sudo ./uninstall.sh
 - [SilentNightx](https://github.com/SilentNightx) and the original VitaDock team (Bu, ZoidBerg, Si, David-OX and myself Crash) for [VitaDock+](https://github.com/SilentNightx/VitaDockPlus) and the original VitaDock.
 - [devnoname120](https://github.com/devnoname120) for [VitaStream](https://github.com/devnoname120/vitastream), which the dock uses for picture and sound.
 - [BMK-Studio](https://github.com/BMK-Studio) for [VitaUSBStream](https://github.com/BMK-Studio/VitaUSBStream), another take on picture and sound over USB that helped show what was possible.
-- [TheOfficialFloW](https://github.com/TheOfficialFloW), T- TheOfficialFloW, Team Molecule, and [Yifan Lu](https://github.com/yifanlu) for HENkaku and [taiHEN](https://github.com/yifanlu/taiHEN), which loads kernel streaming modules such as `vitastream`.
+- [TheOfficialFloW](https://github.com/TheOfficialFloW), Team Molecule, and [Yifan Lu](https://github.com/yifanlu) for HENkaku and [taiHEN](https://github.com/yifanlu/taiHEN), which loads kernel streaming modules such as `vitastream`.
 - The [VitaSDK](https://vitasdk.org) team for the toolchain and the [vita-headers](https://github.com/vitasdk/vita-headers) docs.
 - [EduardMaschine](https://github.com "EduardMaschine vita-uvc-app github") for `vita-uvc-app` (low-latency upscaled UVC viewer for Raspberry Pi)
 - [BMK-Studio](https://github.com/BMK-Studio/VitaUSBStream) (BenMitnicK) for `VitaUSBStream`, extending `UDCD-UVC` with USB Audio Class (UAC) support (48 kHz, stereo, 16-bit PCM), passive startup toggled via **VUS Control**, and Screen On / Screen Off modes.
