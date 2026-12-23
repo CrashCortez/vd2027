@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# DESC: Launch Vitadock
 set -euo pipefail
 
 VIDEO_DEV="/dev/vitavideo"
@@ -15,11 +14,17 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
+    --no-mouse-events \
+    --clock-jitter=0 \
+    --clock-synchro=0 \
+    --drop-late-frames \
+    --skip-frames \
+    --no-audio-time-stretch \
+    --aout=alsa \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
+    :v4l2-width=960 \
+    :v4l2-height=544 \
+    :v4l2-fps=60 \
     ":input-slave=alsa://${AUDIO_DEV}" \
-    :live-caching=200
-
-
-
-
+    :live-caching=100
