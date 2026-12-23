@@ -39,7 +39,7 @@ get_label() {
 
 dir_has_scripts() {
     local dir="$1"
-    find "$dir" -type f -name '*.sh' ! -samefile "$SELF_PATH" -print -quit | grep -q .
+    find "$dir" -type f -name '*.sh' ! -samefile "$SELF_PATH" ! -name 'vitadock.sh' ! -name '*.bak.sh' -print -quit | grep -q .
 }
 
 run_script() {
@@ -87,6 +87,7 @@ browse_dir() {
                 fi
             elif [[ -f "$entry" && "$entry" == *.sh ]]; then
                 [[ "$(readlink -f "$entry")" == "$SELF_PATH" ]] && continue
+                [[ "$base" == "vitadock.sh" || "$base" == *.bak.sh ]] && continue
                 if [[ "$is_root" == "1" && "$base" == "setup.sh" ]]; then
                     setup_path="$entry"
                     continue
