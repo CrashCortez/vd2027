@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $EUID -ne 0 ]]; then
-    echo "Run with sudo: sudo ./wizard.sh"
+# ============================================================
+# Customize these two lines for any project
+# ============================================================
+APP_TITLE="vd2027 Setup Menu"
+REQUIRE_ROOT=1   # Set to 0 if your scripts do not need sudo
+
+if [[ "$REQUIRE_ROOT" == "1" && $EUID -ne 0 ]]; then
+    echo "Run with sudo: sudo ${BASH_SOURCE[0]}"
     exit 1
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SELF_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
-BACKTITLE="vd2027 Setup Menu"
+BACKTITLE="$APP_TITLE"
 
 if ! command -v whiptail >/dev/null 2>&1; then
-    apt-get update
-    apt-get install -y whiptail
+    if [[ $EUID -eq 0 ]]; then
+        apt-get update
+        apt-get install -y whiptail
+    else
+        echo "whiptail is required. Install it with: sudo apt-get install -y whiptail"
+        exit 1
+    fi
 fi
 
 get_label() {
@@ -40,7 +51,7 @@ run_script() {
     fi
     chmod +x "$target"
     clear
-    "$target"
+    "$target" || echo "Exited with status $?"
     echo ""
     read -r -p "Press Enter to return to menu..." _
 }
@@ -50,7 +61,7 @@ browse_dir() {
     local is_root="$2"
     local title
     if [[ "$is_root" == "1" ]]; then
-        title="vd2027"
+        title="$APP_TITLE"
     else
         title="$(basename "$current_dir")"
     fi
@@ -59,6 +70,7 @@ browse_dir() {
         local TYPES=()
         local TARGETS=()
         local LABELS=()
+        local uninstall_path=""
         local entry base
 
         shopt -s nullglob
@@ -74,12 +86,22 @@ browse_dir() {
                 fi
             elif [[ -f "$entry" && "$entry" == *.sh ]]; then
                 [[ "$(readlink -f "$entry")" == "$SELF_PATH" ]] && continue
+                if [[ "$is_root" == "1" && "$base" == "uninstall.sh" ]]; then
+                    uninstall_path="$entry"
+                    continue
+                fi
                 TYPES+=("file")
                 TARGETS+=("$entry")
                 LABELS+=("$(get_label "$entry")")
             fi
         done
         shopt -u nullglob
+
+        if [[ -n "$uninstall_path" ]]; then
+            TYPES+=("file")
+            TARGETS+=("$uninstall_path")
+            LABELS+=("$(get_label "$uninstall_path")")
+        fi
 
         local MENU_ARGS=()
         local i
