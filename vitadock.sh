@@ -14,7 +14,7 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
-    --rate=1.95 \
+    --rate=2.25 \
     --vout=gles2 \
     --no-audio-time-stretch \
     "v4l2://${VIDEO_DEV}" \
