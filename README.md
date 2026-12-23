@@ -11,14 +11,13 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 ## Files
 
 * `99-vitadock.rules` — `udev` rule matching Sony Vendor ID `054c` (`ATTR{index}=="0"`) to symlink `/dev/vitavideo` and start `vitadock.service`.
-* `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` on connect and sends `SIGTERM` on disconnect.
+* `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` directly from `vd2027` on connect and sends `SIGTERM` on disconnect.
 * `vitadock.sh` — Detects the Vita ALSA capture device via `arecord -l` (falling back to `hw:2,0`) and runs `cvlc` fullscreen with `:v4l2-standard=` and `:live-caching=200`.
-* `setup.sh` — Installs `vlc` and `alsa-utils`, installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside vd2027.
+* `setup.sh` — Installs `vlc` and `alsa-utils`, and installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside `vd2027`.
 * `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
+* `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (turning subfolders containing `.sh` scripts into submenus and reading optional `# DESC:` labels) and runs them directly from the folder.
 
 ## Install
-
-- `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (using optional `# DESC:` labels) and runs them directly from the folder.
 
 ```bash
 git clone https://github.com/CrashCortez/vd2027.git
@@ -27,15 +26,18 @@ chmod +x setup.sh vitadock.sh uninstall.sh wizard.sh
 sudo ./wizard.sh
 ```
 
-Plug in your PS Vita over USB to start playback. Unplug it to exit `cvlc`.
+Keep the cloned `vd2027` folder in the same location so `vitadock.service` can launch `./vitadock.sh`. Plug in your PS Vita over USB to start playback, and unplug it to exit `cvlc`.
+
+## Extending the Wizard
+
+* **Custom labels:** Add an optional `# DESC: Your Menu Label` comment near the top of any `.sh` file to use that label in `wizard.sh`; otherwise, it falls back to the filename.
+* **Submenus:** Place `.sh` scripts inside a subfolder in `vd2027` and `wizard.sh` automatically lists the folder name as a submenu entry.
 
 ## Tuning & Troubleshooting
 
-* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `./vitadock.sh` inside vd2027 if audio stays steady, or raise it if sound stutters.
+* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `./vitadock.sh` inside `vd2027` if audio stays steady, or raise it if sound stutters.
 * **Audio device:** `vitadock.sh` searches `arecord -l` for `vitastream`, `psvita`, or `vita`, and falls back to `hw:2,0`. Check `arecord -l` with the Vita plugged in if your card number differs.
 * **Logs:** Run `journalctl -u vitadock.service -n 25 --no-pager` to check service output.
-* **Adding .sh to the Wizard** If you put an optional `# DESC: Your Menu Label` comment near the top of any script, wizard.sh uses that as its label; otherwise, it falls back to the filename.
-* **Line endings:** Keep Unix (`LF`) line endings on all `.sh` files so Linux executes the `#!/usr/bin/env bash` header cleanly.
 
 ## Uninstall
 
