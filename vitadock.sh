@@ -15,8 +15,8 @@ exec cvlc \
     --no-video-title-show \
     --no-osd \
     --rate=1.95 \
-    --clock-jitter=50 \
-    --clock-synchro=50 \
+    --clock-jitter=5 \
+    --clock-synchro=5 \
     --vout=gles2 \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
