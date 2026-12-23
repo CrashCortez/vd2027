@@ -18,4 +18,4 @@ exec cvlc \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
     ":input-slave=alsa://${AUDIO_DEV}" \
-    :live-caching=150
+    :live-caching=200
