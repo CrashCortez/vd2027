@@ -9,7 +9,8 @@ User=pi
 Group=video
 SupplementaryGroups=audio render input
 Environment=XDG_RUNTIME_DIR=/run/user/__UID__
-ExecStart=/usr/local/bin/vitadock.sh
+Environment=DISPLAY=:0
+ExecStart=__REPO_DIR__/vitadock.sh
 KillSignal=SIGTERM
 TimeoutStopSec=3
 
