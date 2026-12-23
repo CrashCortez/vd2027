@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-u="${SUDO_USER:-pi}"
-apt-get update && apt-get install -y vlc alsa-utils
-install -m 755 vitadock.sh /usr/local/bin/vitadock.sh
-install -m 644 99-vitadock.rules /etc/udev/rules.d/99-vitadock.rules
+repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+owner="${SUDO_USER:-pi}"
+uid="$(id -u "$owner")"
+chmod 755 "${repo_dir}/vitadock.sh"
+
