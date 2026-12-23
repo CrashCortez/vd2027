@@ -33,9 +33,9 @@ Plug in your PS Vita over USB to start playback. Unplug it to exit `cvlc`.
 
 * **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `./vitadock.sh` inside vd2027 if audio stays steady, or raise it if sound stutters.
 * **Audio device:** `vitadock.sh` searches `arecord -l` for `vitastream`, `psvita`, or `vita`, and falls back to `hw:2,0`. Check `arecord -l` with the Vita plugged in if your card number differs.
-* **Line endings:** Keep Unix (`LF`) line endings on all `.sh` files so Linux executes the `#!/usr/bin/env bash` header cleanly.
 * **Logs:** Run `journalctl -u vitadock.service -n 25 --no-pager` to check service output.
-* **Note** If you put an optional "# DESC: Your Menu Label" comment near the top of any script, wizard.sh uses that as its label; otherwise, it falls back to the filename.
+* **Adding .sh to the Wizard** If you put an optional `# DESC: Your Menu Label` comment near the top of any script, wizard.sh uses that as its label; otherwise, it falls back to the filename.
+* **Line endings:** Keep Unix (`LF`) line endings on all `.sh` files so Linux executes the `#!/usr/bin/env bash` header cleanly.
 
 ## Uninstall
 
