@@ -12,7 +12,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 * `99-vitadock.rules` — `udev` rule matching Sony Vendor ID `054c` (`ATTR{index}=="0"`) to symlink `/dev/vitavideo` and start `vitadock.service`.
 * `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` directly from `vd2027` on connect and sends `SIGTERM` on disconnect.
-* `vitadock.sh` — Detects the Vita ALSA capture device via `arecord -l` (falling back to `hw:2,0`) and runs `cvlc` fullscreen with `:v4l2-standard=` and `:live-caching=200`.
+* `vitadock.sh` — Detects the Vita ALSA capture device via `arecord -l` (falling back to `hw:2,0`) and runs `cvlc` fullscreen with `--rate=2.25`, `--vout=gles2,any`, `--no-audio-time-stretch`, `:v4l2-standard=`, and `:live-caching=100`.
 * `setup.sh` — Installs `vlc` and `alsa-utils`, and installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside `vd2027`.
 * `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
 * `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (turning subfolders containing `.sh` scripts into submenus and reading optional `# DESC:` labels) and runs them directly from the folder.
