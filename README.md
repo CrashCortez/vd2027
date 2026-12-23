@@ -38,10 +38,11 @@ Keep the cloned `vd2027` folder in the same location so `vitadock.service` can l
 
 ## Tuning & Troubleshooting
 
-* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `./vitadock.sh` inside `vd2027` if audio stays steady, or raise it if sound stutters.
+* **Latency buffer:** `vitadock.sh` pairs `:live-caching=100` (100 ms) with `--rate=2.25`, `--vout=gles2,any`, and `--no-audio-time-stretch` for roughly half-second latency and clean USB audio on a Pi 3 with stock OS memory settings (falling back automatically if `gles2` has no window on headless Pi 4/5 setups). Adjust `:live-caching` inside `./vitadock.sh` if sound crackles (avoid `0`, which causes underwater audio).
 * **Audio device:** `vitadock.sh` searches `arecord -l` for `vitastream`, `psvita`, or `vita`, and falls back to `hw:2,0`. Check `arecord -l` with the Vita plugged in if your card number differs.
 * **Logs:** Run `journalctl -u vitadock.service -n 25 --no-pager` to check service output.
-
+* **NO Sound/Bad Video size:** unplug the vita and plug it back into the raspberry pi.
+  
 ## Uninstall
 
 ```bash
