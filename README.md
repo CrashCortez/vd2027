@@ -13,7 +13,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 * `99-vitadock.rules` — `udev` rule matching Sony Vendor ID `054c` (`ATTR{index}=="0"`) to symlink `/dev/vitavideo` and start `vitadock.service`.
 * `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` on connect and sends `SIGTERM` on disconnect.
 * `vitadock.sh` — Detects the Vita ALSA capture device via `arecord -l` (falling back to `hw:2,0`) and runs `cvlc` fullscreen with `:v4l2-standard=` and `:live-caching=200`.
-* `setup.sh` — Installs `vlc` and `alsa-utils`, copies the files into place, and reloads `udev` and `systemd`.
+* `setup.sh` — Installs `vlc` and `alsa-utils`, installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside vd2027.
 * `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
 
 ## Install
@@ -29,7 +29,7 @@ Plug in your PS Vita over USB to start playback. Unplug it to exit `cvlc`.
 
 ## Tuning & Troubleshooting
 
-* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `/usr/local/bin/vitadock.sh` if audio stays steady, or raise it if sound stutters.
+* **Latency buffer:** `vitadock.sh` uses `:live-caching=200` (200 ms). You can lower it in `./vitadock.sh` inside vd2027 if audio stays steady, or raise it if sound stutters.
 * **Audio device:** `vitadock.sh` searches `arecord -l` for `vitastream`, `psvita`, or `vita`, and falls back to `hw:2,0`. Check `arecord -l` with the Vita plugged in if your card number differs.
 * **Line endings:** Keep Unix (`LF`) line endings on all `.sh` files so Linux executes the `#!/usr/bin/env bash` header cleanly.
 * **Logs:** Run `journalctl -u vitadock.service -n 25 --no-pager` to check service output.
