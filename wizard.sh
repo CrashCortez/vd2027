@@ -7,7 +7,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SELF_NAME="$(basename "${BASH_SOURCE[0]}")"
+SELF_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
 BACKTITLE="vd2027 Setup Menu"
 
 if ! command -v whiptail >/dev/null 2>&1; then
@@ -26,18 +26,9 @@ get_label() {
     fi
 }
 
-load_scripts() {
-    SCRIPTS=()
-    LABELS=()
-    shopt -s nullglob
-    local path base
-    for path in "${SCRIPT_DIR}"/*.sh; do
-        base="$(basename "$path")"
-        [[ "$base" == "$SELF_NAME" ]] && continue
-        SCRIPTS+=("$path")
-        LABELS+=("$(get_label "$path")")
-    done
-    shopt -u nullglob
+dir_has_scripts() {
+    local dir="$1"
+    find "$dir" -type f -name '*.sh' ! -samefile "$SELF_PATH" -print -quit | grep -q .
 }
 
 run_script() {
@@ -54,22 +45,71 @@ run_script() {
     read -r -p "Press Enter to return to menu..." _
 }
 
-while true; do
-    load_scripts
+browse_dir() {
+    local current_dir="$1"
+    local is_root="$2"
+    local title
+    if [[ "$is_root" == "1" ]]; then
+        title="vd2027"
+    else
+        title="$(basename "$current_dir")"
+    fi
 
-    MENU_ARGS=()
-    for i in "${!SCRIPTS[@]}"; do
-        MENU_ARGS+=("$((i + 1))" "${LABELS[$i]}")
+    while true; do
+        local TYPES=()
+        local TARGETS=()
+        local LABELS=()
+        local entry base
+
+        shopt -s nullglob
+        for entry in "$current_dir"/*; do
+            base="$(basename "$entry")"
+            [[ "$base" == .* ]] && continue
+
+            if [[ -d "$entry" ]]; then
+                if dir_has_scripts "$entry"; then
+                    TYPES+=("dir")
+                    TARGETS+=("$entry")
+                    LABELS+=("${base}/")
+                fi
+            elif [[ -f "$entry" && "$entry" == *.sh ]]; then
+                [[ "$(readlink -f "$entry")" == "$SELF_PATH" ]] && continue
+                TYPES+=("file")
+                TARGETS+=("$entry")
+                LABELS+=("$(get_label "$entry")")
+            fi
+        done
+        shopt -u nullglob
+
+        local MENU_ARGS=()
+        local i
+        for i in "${!TARGETS[@]}"; do
+            MENU_ARGS+=("$((i + 1))" "${LABELS[$i]}")
+        done
+
+        if [[ "$is_root" == "1" ]]; then
+            MENU_ARGS+=("Q" "Exit")
+        else
+            MENU_ARGS+=("B" "Back")
+        fi
+
+        local CHOICE
+        CHOICE=$(whiptail --backtitle "$BACKTITLE" --title "$title" \
+            --menu "Folder: ${current_dir}" 18 68 8 \
+            "${MENU_ARGS[@]}" \
+            3>&1 1>&2 2>&3) || return 0
+
+        if [[ "$CHOICE" == "Q" || "$CHOICE" == "B" ]]; then
+            return 0
+        fi
+
+        local idx=$((CHOICE - 1))
+        if [[ "${TYPES[$idx]}" == "dir" ]]; then
+            browse_dir "${TARGETS[$idx]}" "0"
+        else
+            run_script "${TARGETS[$idx]}"
+        fi
     done
-    MENU_ARGS+=("Q" "Exit")
+}
 
-    CHOICE=$(whiptail --backtitle "$BACKTITLE" --title "vd2027" \
-        --menu "Folder: ${SCRIPT_DIR}" 18 66 8 \
-        "${MENU_ARGS[@]}" \
-        3>&1 1>&2 2>&3) || exit 0
-
-    [[ "$CHOICE" == "Q" ]] && exit 0
-
-    IDX=$((CHOICE - 1))
-    run_script "${SCRIPTS[$IDX]}"
-done
+browse_dir "$SCRIPT_DIR" "1"
