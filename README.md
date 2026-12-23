@@ -6,7 +6,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 * **PS Vita (HENkaku):** Install an audio-enabled UVC kernel plugin under `*KERNEL` in `ur0:tai/config.txt` and reboot:
     *  [VitaStream](https://github.com/devnoname120/vitastream) (`vitastream.skprx`) — Automatically creates `ur0:/tai/vitastream.cfg` on startup; where you can set `screen=off` (and optionally `speakers=off` to mute the Vita's built-in speakers) and reboot to turn off either the OLED or LCD panel while docked. (Recommended if using cvlc or mpv) 
-    *  [VitaUSBStream](https://github.com) — Alternative USB video and audio option installed via VPK and toggled from **VUS Control** (including Screen On / Screen Off mode). Remove older `vitastream.skprx` or `vita-udcd-uvc` entries from `*KERNEL` so only one streaming plugin is active at a time. Note: `vita-uvc-app`'s `--audio` option uses `VitaUSBStream` (via PipeWire `pw-loopback`), not `VitaStream`.
+    *  [VitaUSBStream](https://github.com) — Alternative USB video and audio option installed via VPK and toggled from **VUS Control** (including Screen On / Screen Off mode). Note: `vita-uvc-app`'s `--audio` option uses `VitaUSBStream` (via PipeWire `pw-loopback`), not `VitaStream`.
 
 
 * **Raspberry Pi:** Tested on Raspberry Pi 3 running Raspberry Pi OS (`vlc` and `alsa-utils` are installed by `setup.sh`).
