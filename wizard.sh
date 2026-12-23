@@ -70,6 +70,7 @@ browse_dir() {
         local TYPES=()
         local TARGETS=()
         local LABELS=()
+        local setup_path=""
         local uninstall_path=""
         local entry base
 
@@ -86,6 +87,10 @@ browse_dir() {
                 fi
             elif [[ -f "$entry" && "$entry" == *.sh ]]; then
                 [[ "$(readlink -f "$entry")" == "$SELF_PATH" ]] && continue
+                if [[ "$is_root" == "1" && "$base" == "setup.sh" ]]; then
+                    setup_path="$entry"
+                    continue
+                fi
                 if [[ "$is_root" == "1" && "$base" == "uninstall.sh" ]]; then
                     uninstall_path="$entry"
                     continue
@@ -97,10 +102,16 @@ browse_dir() {
         done
         shopt -u nullglob
 
+        if [[ -n "$setup_path" ]]; then
+            TYPES=("file" "${TYPES[@]}")
+            TARGETS=("$setup_path" "${TARGETS[@]}")
+            LABELS=("$(get_label "$setup_path")" "${LABELS[@]}")
+        fi
+
         if [[ -n "$uninstall_path" ]]; then
             TYPES+=("file")
             TARGETS+=("$uninstall_path")
-            LABELS+=("$(get_label "$uninstall_path")")
+            LABELS+=("Uninstall Vitadock")
         fi
 
         local MENU_ARGS=()
