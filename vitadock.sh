@@ -14,9 +14,11 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
-    --rate=2.10 \
-    --vout=drm \
+    --rate=1.95 \
+    --clock-jitter=0 \
+    --clock-synchro=0 \
+    --vout=gles2 \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
     ":input-slave=alsa://${AUDIO_DEV}" \
-    :live-caching=200
+    :live-caching=100
