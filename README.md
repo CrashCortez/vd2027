@@ -18,6 +18,8 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 ## Install
 
+- `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (using optional `# DESC:` labels) and runs them directly from the folder.
+
 ```bash
 git clone https://github.com/CrashCortez/vd2027.git
 cd vd2027
