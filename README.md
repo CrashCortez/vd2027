@@ -27,7 +27,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 
 ## Install
-Install the scripts and run the install.sh either through the wizard or just install via command line. after you use the wizard to install exit and test. Same with just install run it and then test. The wizard has some other scripts just you can mess around with, but they are not requried.
+Install the scripts and run the install.sh either through the wizard or just install via command line. After you use the wizard to install exit and test. Same with just install run it and then test. The wizard has some other scripts just you can mess around with, but they are not requried.
 
 ### Wizard
 ```bash
