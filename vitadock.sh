@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# DESC: Launch Vitadock
 set -euo pipefail
 
 VIDEO_DEV="/dev/vitavideo"
