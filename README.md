@@ -53,7 +53,7 @@ sudo ./uninstall.sh
 
 - [xerpi](https://github.com/xerpi) for [vita-udcd-uvc](https://github.com/xerpi/vita-udcd-uvc), the original plugin that made the Vita a USB webcam. vitastream and everything else here is built on it.
 - [SilentNightx](https://github.com/SilentNightx) and the original VitaDock team (Bu, ZoidBerg, Si, David-OX and myself Crash) for [VitaDock+](https://github.com/SilentNightx/VitaDockPlus) and the original VitaDock.
-- [devnoname120](https://github.com/devnoname120) for [vitastream](https://github.com/devnoname120/vitastream), which the dock uses for picture and sound.
+- [devnoname120](https://github.com/devnoname120) for [VitaStream](https://github.com/devnoname120/vitastream)(https://github.com/devnoname120/vitastream), which the dock uses for picture and sound.
 - [BMK-Studio](https://github.com/BMK-Studio) for [VitaUSBStream](https://github.com/BMK-Studio/VitaUSBStream), another take on picture and sound over USB that helped show what was possible.
 - [TheOfficialFloW](https://github.com/TheOfficialFloW), Team Molecule and everyone behind HENkaku, and [Yifan Lu](https://github.com/yifanlu) for [taiHEN](https://github.com/yifanlu/taiHEN), which vitadock_psfix uses to do its thing.
 - The [VitaSDK](https://vitasdk.org) team for the toolchain and the [vita-headers](https://github.com/vitasdk/vita-headers) docs.
