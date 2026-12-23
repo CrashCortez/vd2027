@@ -21,7 +21,7 @@ if [[ -r /proc/device-tree/model ]]; then
 fi
 
 # Allow Pi 3, Pi 2, Pi 1, Pi Zero, Pi Zero W, Pi Zero 2 W, CM1, and CM3
-if [[ ! "$PI_MODEL" =~ (Pi\ 3|Pi\ 2|Pi\ 1|Pi\ Model|Pi\ Zero|Compute\ Module\) ]]; then
+if [[ ! "$PI_MODEL" =~ (Pi\ 3|Pi\ 2|Pi\ 1|Pi\ Model|Pi\ Zero|Compute\ Module) ]]; then
     echo "Detected board: ${PI_MODEL}"
     echo "This optimizer is only for Raspberry Pi 3 and under (including Pi Zero / Zero 2 W)."
     exit 0
