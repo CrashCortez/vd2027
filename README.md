@@ -25,7 +25,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 ```bash
 git clone https://github.com/CrashCortez/vd2027.git
 cd vd2027
-chmod +x setup.sh vitadock.sh uninstall.sh wizard.sh
+chmod +x setup.sh vitadock.sh uninstall.sh pull.sh wizard.sh
 sudo ./wizard.sh
 ```
 
