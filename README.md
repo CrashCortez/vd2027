@@ -63,7 +63,7 @@ sudo ./uninstall.sh
 - [TheOfficialFloW](https://github.com/TheOfficialFloW), Team Molecule, and [Yifan Lu](https://github.com/yifanlu) for HENkaku and [taiHEN](https://github.com/yifanlu/taiHEN), which loads kernel streaming modules such as `vitastream`.
 - The [VitaSDK](https://vitasdk.org) team for the toolchain and the [vita-headers](https://github.com/vitasdk/vita-headers) docs.
 - [EduardMaschine](https://github.com "EduardMaschine vita-uvc-app github") for `vita-uvc-app` (low-latency upscaled UVC viewer for Raspberry Pi)
-- [BMK-Studio](https://github.com/BMK-Studio/VitaUSBStream) (BenMitnicK) for `VitaUSBStream`, extending `UDCD-UVC` with USB Audio Class (UAC) support (48 kHz, stereo, 16-bit PCM), passive startup toggled via **VUS Control**, and Screen On / Screen Off modes.
+
 
 
 
