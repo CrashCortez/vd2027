@@ -16,6 +16,7 @@ exec cvlc \
     --no-osd \
     --rate=1.95 \
     --vout=gles2 \
+    --no-audio-time-stretch \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
     ":input-slave=alsa://${AUDIO_DEV}" \
