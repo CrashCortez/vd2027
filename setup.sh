@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# DESC: Install Vitadock
 set -euo pipefail
 
 [[ $EUID -eq 0 ]] || { echo "Use sudo: sudo ./setup.sh"; exit 1; }
