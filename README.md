@@ -10,14 +10,14 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 
 
 
-* **Raspberry Pi:** Tested on Raspberry Pi 3 running Raspberry Pi OS (`vlc` and `alsa-utils` are installed by `setup.sh`).
+* **Raspberry Pi:** Tested on Raspberry Pi 3 running Raspberry Pi OS (`vlc` and `alsa-utils` are installed by `install.sh`).
 
 ## Files
 
 * `99-vitadock.rules` — `udev` rule matching Sony Vendor ID `054c` (`ATTR{index}=="0"`) to symlink `/dev/vitavideo` and start `vitadock.service`.
 * `vitadock.service` — `systemd` unit bound to `/dev/vitavideo` that launches `vitadock.sh` directly from `vd2027` on connect and sends `SIGTERM` on disconnect.
 * `vitadock.sh` — Matches Sony USB ID `054c:` first, then checks capture card names (defaulting to card 2, device 0) before launching fullscreen `cvlc` at rate `2.25` with `gles2,any` output, disabled time-stretch, empty analog standard, and `100` ms caching.
-* `setup.sh` — Installs `vlc` and `alsa-utils`, and installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside `vd2027`.
+* `install.sh` — Installs `vlc` and `alsa-utils`, and installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside `vd2027`.
 * `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
 * `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (turning subfolders containing `.sh` scripts into submenus and reading optional `# DESC:` labels) and runs them directly from the folder.
 *  `pull.sh` — Runs `git fetch origin main + git reset --hard origin/main` with `safe.directory` inside `vd2027` (preserving repository ownership when launched via `sudo ./wizard.sh`), restores `+x` on all `.sh` files, and restarts `vitadock.service` if the Vita is plugged in.
