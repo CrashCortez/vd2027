@@ -16,7 +16,7 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 * `setup.sh` — Installs `vlc` and `alsa-utils`, and installs `99-vitadock.rules` and `vitadock.service` pointing directly to `vitadock.sh` inside `vd2027`.
 * `uninstall.sh` — Stops `vitadock.service`, removes the installed files, and reloads `udev` and `systemd`.
 * `wizard.sh` — Opens a RetroPie-style `whiptail` menu that auto-detects `.sh` scripts in `vd2027` (turning subfolders containing `.sh` scripts into submenus and reading optional `# DESC:` labels) and runs them directly from the folder.
-*  `pull.sh` — Runs `git pull --ff-only` inside `vd2027` (preserving repository ownership when launched via `sudo ./wizard.sh`), restores `+x` on all `.sh` files, and restarts `vitadock.service` if the Vita is plugged in.
+*  `pull.sh` — Runs `git fetch origin main + git reset --hard origin/main` with `safe.directory` inside `vd2027` (preserving repository ownership when launched via `sudo ./wizard.sh`), restores `+x` on all `.sh` files, and restarts `vitadock.service` if the Vita is plugged in.
 *  `diagnostics/` — Submenu scripts for checking `/dev/vitavideo`, USB audio capture cards, and recent `vitadock.service` logs (pausing `cvlc` while open so the dialog stays on top).
 *  `fine tuning/` — Submenu scripts for Pi 3 and under GPU memory tuning (`gpu_mem` with backup and revert) and `:live-caching` adjustments in `./vitadock.sh`.
 
