@@ -14,17 +14,8 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
-    --no-mouse-events \
-    --clock-jitter=0 \
-    --clock-synchro=0 \
-    --drop-late-frames \
-    --skip-frames \
-    --no-audio-time-stretch \
-    --aout=alsa \
+	--rate=1.21 \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
-    :v4l2-width=960 \
-    :v4l2-height=544 \
-    :v4l2-fps=60 \
     ":input-slave=alsa://${AUDIO_DEV}" \
-    :live-caching=100
+    :live-caching=150
