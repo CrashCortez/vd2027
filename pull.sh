@@ -2,7 +2,7 @@
 # DESC: Pull Latest vd2027 Changes from GitHub
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 if [[ ! -d "${REPO_DIR}/.git" ]]; then
     echo "Error: ${REPO_DIR} is not a Git clone."
@@ -16,7 +16,6 @@ fi
 
 echo "Checking ${REPO_DIR} for updates..."
 
-# Run git as the folder owner when launched via sudo ./wizard.sh so .git permissions stay intact
 if [[ $EUID -eq 0 && -n "${SUDO_USER:-}" ]]; then
     sudo -u "$SUDO_USER" git -C "$REPO_DIR" pull --ff-only
 else
