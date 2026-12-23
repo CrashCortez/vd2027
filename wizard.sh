@@ -88,7 +88,7 @@ browse_dir() {
             elif [[ -f "$entry" && "$entry" == *.sh ]]; then
                 [[ "$(readlink -f "$entry")" == "$SELF_PATH" ]] && continue
                 [[ "$base" == "vitadock.sh" || "$base" == *.bak.sh ]] && continue
-                if [[ "$is_root" == "1" && "$base" == "setup.sh" ]]; then
+                if [[ "$is_root" == "1" && "$base" == "install.sh" ]]; then
                     setup_path="$entry"
                     continue
                 fi
