@@ -1,4 +1,4 @@
-# Raspberry Pi PS Vita USB Dock (vd2027)
+# Raspberry Pi PS Vitadock (vd2027)
 
 A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `udev`, and `systemd`. Plugging in your PS Vita creates `/dev/vitavideo` and starts fullscreen video with USB audio automatically; unplugging it stops playback cleanly.
 
