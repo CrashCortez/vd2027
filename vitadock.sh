@@ -14,7 +14,7 @@ exec cvlc \
     --fullscreen \
     --no-video-title-show \
     --no-osd \
-	--rate=1.21 \
+	--rate=1.50 \
     "v4l2://${VIDEO_DEV}" \
     :v4l2-standard= \
     ":input-slave=alsa://${AUDIO_DEV}" \
