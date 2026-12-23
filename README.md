@@ -20,6 +20,8 @@ A simple, plug-and-play Raspberry Pi dock setup for the PS Vita using `cvlc`, `u
 *  `pull.sh` — Runs `git fetch origin main + git reset --hard origin/main` with `safe.directory` inside `vd2027` (preserving repository ownership when launched via `sudo ./wizard.sh`), restores `+x` on all `.sh` files, and restarts `vitadock.service` if the Vita is plugged in.
 *  `diagnostics/` — Submenu scripts for checking `/dev/vitavideo`, USB audio capture cards, and recent `vitadock.service` logs (pausing `cvlc` while open so the dialog stays on top).
 *  `fine tuning/` — Submenu scripts for Pi 3 and under GPU memory tuning (`gpu_mem` with backup and revert) and `:live-caching` adjustments in `./vitadock.sh`.
+*  `vita-uvc-app/` — Submenu scripts to install and switch `./vitadock.sh` to `vita-uvc-app` (with resolution, FPS, filter, `--pi3bp` MMAP, and `--audio` options) or restore the backed-up `cvlc` launcher.
+
 
 ## Install
 
@@ -57,4 +59,6 @@ sudo ./uninstall.sh
 - [BMK-Studio](https://github.com/BMK-Studio) for [VitaUSBStream](https://github.com/BMK-Studio/VitaUSBStream), another take on picture and sound over USB that helped show what was possible.
 - [TheOfficialFloW](https://github.com/TheOfficialFloW), Team Molecule and everyone behind HENkaku, and [Yifan Lu](https://github.com/yifanlu) for [taiHEN](https://github.com/yifanlu/taiHEN), which vitadock_psfix uses to do its thing.
 - The [VitaSDK](https://vitasdk.org) team for the toolchain and the [vita-headers](https://github.com/vitasdk/vita-headers) docs.
+- [EduardMaschine](https://github.com "EduardMaschine vita-uvc-app github") for `vita-uvc-app` (low-latency upscaled UVC viewer for Raspberry Pi) and BenMitnicK for `VitaUSBStream` (USB audio extension for `udcd_uvc`).
+
 
