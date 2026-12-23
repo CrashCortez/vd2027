@@ -5,7 +5,7 @@ After=dev-vitavideo.device sound.target
 
 [Service]
 Type=simple
-User=pi
+User=__USER__
 Group=video
 SupplementaryGroups=audio render input
 Environment=XDG_RUNTIME_DIR=/run/user/__UID__
